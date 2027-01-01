@@ -28,10 +28,55 @@ parameters:
         dockerfile: catalogue/Dockerfile
         context: catalogue
 
-      - name: dispatch
-        imagename: rs-dispatch
-        dockerfile: dispatch/Dockerfile
-        context: dispatch
+
+
+      - name: fluentd
+        imagename: rs-fluentd
+        dockerfile: fluentd/Dockerfile
+        context: fluentd
+
+      - name: load-gen
+        imagename: rs-load-gen
+        dockerfile: load-gen/Dockerfile
+        context: load-gen
+      
+      - name: mongo
+        imagename: rs-mongo
+        dockerfile: mongo/Dockerfile
+        context: mongo
+
+      - name: mysql
+        imagename: rs-mysql
+        dockerfile: mysql/Dockerfile
+        context: mysql
+
+      - name: payment
+        imagename: rs-payment
+        dockerfile: payment/Dockerfile
+        context: payment
+
+      - name: ratings
+        imagename: rs-ratings
+        dockerfile: ratings/Dockerfile
+        context: ratings
+
+      - name: shipping
+        imagename: rs-shipping
+        dockerfile: shipping/Dockerfile
+        context: shipping
+      
+      - name: user
+        imagename: rs-user
+        dockerfile: user/Dockerfile
+        context: user
+
+      - name: web
+        imagename: rs-web
+        dockerfile: web/Dockerfile
+        context: web
+
+
+      
 
 stages:
 - stage: Build
