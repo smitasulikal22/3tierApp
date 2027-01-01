@@ -55,10 +55,10 @@ parameters:
         dockerfile: payment/Dockerfile
         context: payment
 
-      - name: ratings
-        imagename: rs-ratings
-        dockerfile: ratings/Dockerfile
-        context: ratings
+      #- name: ratings
+      #  imagename: rs-ratings
+      #  dockerfile: ratings/Dockerfile
+      #  context: ratings
 
       - name: shipping
         imagename: rs-shipping
