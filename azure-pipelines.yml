@@ -10,8 +10,8 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  acrServiceConnection: 'myacrregistrydec24-svc'
-  acrLoginServer: 'myacrregistrydec24.azurecr.io'
+  acrServiceConnection: 'acrjan1-svcConnection'
+  acrLoginServer: 'acrjan1.azurecr.io'
   imageTag: '$(Build.BuildId)'
 
 parameters:
