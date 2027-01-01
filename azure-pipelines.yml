@@ -19,17 +19,17 @@ parameters:
     type: object
     default:
       - name: cart
-        image-name: rs-cart
+        imagename: rs-cart
         dockerfile: cart/Dockerfile
         context: cart
 
       - name: catalogue
-        image-name: rs-catalogue
+        imagename: rs-catalogue
         dockerfile: catalogue/Dockerfile
         context: catalogue
 
       - name: dispatch
-        image-name: rs-dispatch
+        imagename: rs-dispatch
         dockerfile: dispatch/Dockerfile
         context: dispatch
 
@@ -51,7 +51,7 @@ stages:
           displayName: 'Build and Push ${{ service.name }}'
           inputs:
             containerRegistry: '$(acrServiceConnection)'
-            repository: '${{ service.image-name }}'
+            repository: '${{ service.imagename }}'
             command: 'buildAndPush'
             Dockerfile: '$(Build.SourcesDirectory)/${{ service.dockerfile }}'
             buildContext: '$(Build.SourcesDirectory)/${{ service.context }}'
