@@ -51,7 +51,7 @@ stages:
           displayName: 'Build and Push ${{ service.name }}'
           inputs:
             containerRegistry: '$(acrServiceConnection)'
-            repository: '${{ service.imageName }}'
+            repository: '${{ service.image-name }}'
             command: 'buildAndPush'
             Dockerfile: '$(Build.SourcesDirectory)/${{ service.dockerfile }}'
             buildContext: '$(Build.SourcesDirectory)/${{ service.context }}'
