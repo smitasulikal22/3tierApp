@@ -1,4 +1,4 @@
-FROM fluentd
+FROM fluentd:latest
 USER root
 RUN apk update && \
     apk add --virtual .build-dependencies build-base ruby-dev
