@@ -20,17 +20,17 @@ parameters:
     default:
       - name: cart
         image-name: rs-cart
-        dockerfile: cart/DockerFile
+        dockerfile: cart/Dockerfile
         context: cart
 
       - name: catalogue
         image-name: rs-catalogue
-        dockerfile: catalogue/DockerFile
+        dockerfile: catalogue/Dockerfile
         context: catalogue
 
       - name: dispatch
         image-name: rs-dispatch
-        dockerfile: dispatch/DockerFile
+        dockerfile: dispatch/Dockerfile
         context: dispatch
 
 stages:
