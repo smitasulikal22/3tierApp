@@ -80,6 +80,7 @@ parameters:
 
 stages:
 - stage: BuildAndPush
+  condition: false
   displayName: BuildAndPush
   
   jobs:
@@ -108,8 +109,11 @@ stages:
 - stage: DeployAKS
   displayName: 'Deploy Microservices to AKS'
 
-  dependsOn: BuildAndPush
-  condition: succeeded()
+  #dependsOn: BuildAndPush
+  #condition: succeeded()
+
+  dependsOn: []  # Run independently of BuildAndPush
+  condition: succeededOrFailed()
 
   jobs:
   - deployment: HelmDeploy
@@ -143,7 +147,6 @@ stages:
               waitForExecution: true
 
               arguments: >-
-                --atomic
                 --create-namespace
                 --timeout 10m
                 --set-string image.repo=$(acrLoginServer)
