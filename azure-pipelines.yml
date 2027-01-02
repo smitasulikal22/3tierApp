@@ -80,7 +80,7 @@ parameters:
 
 stages:
 - stage: BuildAndPush
-  condition: false
+  #condition: false
   displayName: BuildAndPush
   
   jobs:
@@ -109,11 +109,11 @@ stages:
 - stage: DeployAKS
   displayName: 'Deploy Microservices to AKS'
 
-  #dependsOn: BuildAndPush
-  #condition: succeeded()
+  dependsOn: BuildAndPush
+  condition: succeeded()
 
-  dependsOn: []  # Run independently of BuildAndPush
-  condition: succeededOrFailed()
+  #dependsOn: []  # Run independently of BuildAndPush
+  #condition: succeededOrFailed()
 
   jobs:
   - deployment: HelmDeploy
