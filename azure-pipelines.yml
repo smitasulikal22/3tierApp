@@ -10,7 +10,7 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  acrServiceConnection: 'acrjan1-svcConnection'
+  acrServiceConnection: 'acrjan1-svcConnectionxxx'
   acrLoginServer: 'acrjan1.azurecr.io'
   imageTag: '$(Build.BuildId)'
 
@@ -103,3 +103,48 @@ stages:
             tags: |
               latest
               $(imageTag)
+
+
+- stage: DeployAKS
+  displayName: 'Deploy Microservices to AKS'
+
+  dependsOn: BuildAndPush
+  condition: succeeded()
+
+  jobs:
+  - deployment: HelmDeploy
+    displayName: 'Deploy Using Helm'
+
+    environment: 'aks-dev'
+
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+
+          - checkout: self
+
+          - task: HelmDeploy@0
+            displayName: 'Deploy RobotShop Application'
+            inputs:
+              connectionType: 'Azure Resource Manager'
+              azureSubscription: 'azure-service-connection'
+              azureResourceGroup: 'aksRGnew'
+              kubernetesCluster: 'aksjan2'
+
+              namespace: 'robotshop'
+
+              command: 'upgrade'
+              chartType: 'FilePath'
+              chartPath: '$(Build.SourcesDirectory)/AKS/helm'
+
+              releaseName: 'robotshop'
+              install: true
+              waitForExecution: true
+
+              arguments: >-
+                --atomic
+                --create-namespace
+                --timeout 10m
+                --set-string image.repo=$(acrLoginServer)
+                --set-string image.version=$(imageTag)
