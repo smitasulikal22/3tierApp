@@ -79,12 +79,12 @@ parameters:
       
 
 stages:
-- stage: Build
-  displayName: Build  
+- stage: BuildAndPush
+  displayName: BuildAndPush
   
   jobs:
-    - job: Build
-      displayName: Build
+    - job: BuildAndPush
+      displayName: BuildAndPush
       pool:
         vmImage: ubuntu-latest
 
